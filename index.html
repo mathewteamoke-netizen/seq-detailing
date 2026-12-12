@@ -361,8 +361,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
     <form class="form reveal" id="f" novalidate>
       <div><label for="name">Your name</label><input id="name" autocomplete="name" required></div>
       <div><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" required></div>
-      <div><label for="car">Make and model</label><input id="car" placeholder="e.g. 992 GT3 Touring" required></div>
+      <div><label for="email">Email (optional)</label><input id="email" type="email" autocomplete="email" inputmode="email"></div>
       <div><label for="where">Suburb</label><input id="where" autocomplete="address-level2" placeholder="e.g. Sanctuary Cove"></div>
+      <div class="full"><label for="car">Make and model</label><input id="car" placeholder="e.g. 992 GT3 Touring" required></div>
       <div class="full"><label id="intl">Interested in</label><div class="chips" role="group" aria-labelledby="intl" id="chips"></div></div>
       <div class="full"><label for="msg">Anything we should know</label><textarea id="msg" placeholder="Car condition, pets, kids' seats, best days…"></textarea></div>
       <input id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -421,16 +422,17 @@ f.addEventListener('submit',e=>{
  e.preventDefault();
  const req=['name','phone','car'].filter(id=>!document.getElementById(id).value.trim());
  if(req.length){document.getElementById(req[0]).focus();return}
+ const em=document.getElementById('email');if(em.value.trim()&&!em.checkValidity()){em.focus();em.reportValidity();return}
  const picked=[...chips.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent).join(', ')||'Not sure yet';
  const v=id=>document.getElementById(id).value.trim();
- sum.textContent=`Name: ${v('name')}\nPhone: ${v('phone')}\nCar: ${v('car')}\nSuburb: ${v('where')||'—'}\nInterested in: ${picked}\nNotes: ${v('msg')||'—'}`;
+ sum.textContent=`Name: ${v('name')}\nPhone: ${v('phone')}\nEmail: ${v('email')||'—'}\nCar: ${v('car')}\nSuburb: ${v('where')||'—'}\nInterested in: ${picked}\nNotes: ${v('msg')||'—'}`;
  done.classList.add('on');done.scrollIntoView({block:'nearest'});
  const H=document.getElementById('doneH'),btn=f.querySelector('button[type=submit]');
  const fail=()=>{H.textContent="We couldn't send that automatically.";sum.textContent+='\n\nPlease copy this and send it by WhatsApp or email to seqdetailing@outlook.com.'};
  if(document.getElementById('hp').value){H.textContent='Thanks.';return}
  H.textContent='Sending your enquiry…';btn.disabled=true;
  fetch('https://formsubmit.co/ajax/seqdetailing@outlook.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-  body:JSON.stringify({_subject:'New booking enquiry — '+v('car'),_template:'table',_captcha:'false',Name:v('name'),Phone:v('phone'),Car:v('car'),Suburb:v('where')||'—','Interested in':picked,Notes:v('msg')||'—'})})
+  body:JSON.stringify({_subject:'New booking enquiry — '+v('car'),_template:'table',_captcha:'false',Name:v('name'),Phone:v('phone'),...(v('email')?{email:v('email'),_replyto:v('email')}:{}),Car:v('car'),Suburb:v('where')||'—','Interested in':picked,Notes:v('msg')||'—'})})
   .then(r=>r.json().then(d=>({ok:r.ok,d}))).then(({ok,d})=>{if(ok&&String(d.success)==='true'){H.textContent="Enquiry sent. We'll be in touch soon.";f.reset()}else fail()})
   .catch(fail).finally(()=>{btn.disabled=false});
 });
