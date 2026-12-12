@@ -365,14 +365,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
       <div><label for="where">Suburb</label><input id="where" autocomplete="address-level2" placeholder="e.g. Sanctuary Cove"></div>
       <div class="full"><label id="intl">Interested in</label><div class="chips" role="group" aria-labelledby="intl" id="chips"></div></div>
       <div class="full"><label for="msg">Anything we should know</label><textarea id="msg" placeholder="Car condition, pets, kids' seats, best days…"></textarea></div>
+      <input id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="full"><button class="btn red" type="submit">Request a booking</button></div>
     </form>
     <div class="done" id="done" role="status">
-      <h3>Your enquiry is ready.</h3>
+      <h3 id="doneH">Sending your enquiry…</h3>
       <pre id="sum"></pre>
       <button class="btn" type="button" id="copy">Copy enquiry</button>
     </div>
-    <p class="note">Preview site: the form builds the enquiry here and isn't yet connected to an inbox <span class="tbd-tag">TEST — connect Formspree</span>. Dashed outlines mark placeholder details.</p>
+    <p class="note">Your details go straight to SEQ Detailing and are only used to reply to your enquiry.</p>
   </div>
 </section>
 
@@ -424,7 +425,14 @@ f.addEventListener('submit',e=>{
  const v=id=>document.getElementById(id).value.trim();
  sum.textContent=`Name: ${v('name')}\nPhone: ${v('phone')}\nCar: ${v('car')}\nSuburb: ${v('where')||'—'}\nInterested in: ${picked}\nNotes: ${v('msg')||'—'}`;
  done.classList.add('on');done.scrollIntoView({block:'nearest'});
- if(FORM_ENDPOINT){f.action=FORM_ENDPOINT;f.method='POST';[['name','name'],['phone','phone'],['car','car'],['where','suburb'],['msg','message']].forEach(([id,n])=>document.getElementById(id).name=n);f.submit()}
+ const H=document.getElementById('doneH'),btn=f.querySelector('button[type=submit]');
+ const fail=()=>{H.textContent="We couldn't send that automatically.";sum.textContent+='\n\nPlease copy this and send it by WhatsApp or email to seqdetailing@outlook.com.'};
+ if(document.getElementById('hp').value){H.textContent='Thanks.';return}
+ H.textContent='Sending your enquiry…';btn.disabled=true;
+ fetch('https://formsubmit.co/ajax/seqdetailing@outlook.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  body:JSON.stringify({_subject:'New booking enquiry — '+v('car'),_template:'table',_captcha:'false',Name:v('name'),Phone:v('phone'),Car:v('car'),Suburb:v('where')||'—','Interested in':picked,Notes:v('msg')||'—'})})
+  .then(r=>r.json().then(d=>({ok:r.ok,d}))).then(({ok,d})=>{if(ok&&String(d.success)==='true'){H.textContent="Enquiry sent. We'll be in touch soon.";f.reset()}else fail()})
+  .catch(fail).finally(()=>{btn.disabled=false});
 });
 document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(sum.textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select the text to copy'}});
 const cards=[...document.querySelectorAll('.card')];
@@ -438,8 +446,6 @@ addEventListener('scroll',()=>requestAnimationFrame(tilt),{passive:true});tilt()
 const mbar=document.getElementById('mbar'),bookEl=document.getElementById('book');
 const mb=()=>{const r=bookEl.getBoundingClientRect();mbar.classList.toggle('on',scrollY>innerHeight*.7&&r.top>innerHeight*.6)};
 addEventListener('scroll',mb,{passive:true});mb();
-// Set to the Formspree URL (e.g. https://formspree.io/f/xxxx) when the inbox is ready.
-const FORM_ENDPOINT='';
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
