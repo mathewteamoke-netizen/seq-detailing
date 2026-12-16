@@ -221,6 +221,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 }
 @media(prefers-reduced-motion:reduce){.marq div{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2432214144273769');fbq('track','PageView');
+document.addEventListener('DOMContentLoaded',function(){
+  var b=document.getElementById('book');
+  if(b&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){fbq('track','ViewContent',{content_name:'Booking form'});o.disconnect()}},{threshold:.3});o.observe(b)}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+    if(h.indexOf('wa.me')>-1)fbq('track','Contact',{method:'whatsapp'});else if(h.indexOf('tel:')===0)fbq('track','Contact',{method:'phone'});else if(h.indexOf('mailto:')===0)fbq('track','Contact',{method:'email'})});
+});
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2432214144273769&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
 
@@ -437,7 +449,7 @@ f.addEventListener('submit',e=>{
  H.textContent='Sending your enquiry…';btn.disabled=true;
  fetch('https://formsubmit.co/ajax/seqdetailing@outlook.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
   body:JSON.stringify({_subject:'New booking enquiry — '+v('car'),_template:'table',_captcha:'false',Name:v('name'),Phone:v('phone'),...(v('email')?{email:v('email'),_replyto:v('email')}:{}),'Offers by email':promo?'YES - opted in':'No',Car:v('car'),Suburb:v('where')||'—','Interested in':picked,Notes:v('msg')||'—'})})
-  .then(r=>r.json().then(d=>({ok:r.ok,d}))).then(({ok,d})=>{if(ok&&String(d.success)==='true'){H.textContent="Enquiry sent. We'll be in touch soon.";f.reset()}else fail()})
+  .then(r=>r.json().then(d=>({ok:r.ok,d}))).then(({ok,d})=>{if(ok&&String(d.success)==='true'){H.textContent="Enquiry sent. We'll be in touch soon.";try{fbq('track','Lead',{content_name:picked})}catch(_){}f.reset()}else fail()})
   .catch(fail).finally(()=>{btn.disabled=false});
 });
 document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(sum.textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select the text to copy'}});
