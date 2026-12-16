@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SEQ Detailing</title>
-<meta name="description" content="Premium hand washing and interior detailing for luxury, performance and supercars, done at your garage on the Gold Coast. From $250.">
+<meta name="description" content="Premium hand washing and interior detailing for luxury, performance and supercars, done at your garage on the Gold Coast. Full details from $250.">
 <meta property="og:title" content="SEQ Detailing — Gold Coast">
 <meta property="og:description" content="Premium hand washing and interior detailing for luxury and performance cars, done at your garage.">
 <meta property="og:image" content="https://www.seqdetailing.com.au/og.jpg">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="artifact-thumbnail" href="og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoWash","name":"SEQ Detailing","areaServed":"Gold Coast, Queensland","telephone":"+61 432 433 625","email":"seqdetailing@outlook.com","taxID":"34 508 448 604","url":"https://www.seqdetailing.com.au","image":"https://www.seqdetailing.com.au/og.jpg","sameAs":["https://www.instagram.com/seqdetailing/"],"priceRange":"From $250"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoWash","name":"SEQ Detailing","areaServed":"Gold Coast, Queensland","telephone":"+61 432 433 625","email":"seqdetailing@outlook.com","taxID":"34 508 448 604","url":"https://www.seqdetailing.com.au","image":"https://www.seqdetailing.com.au/og.jpg","sameAs":["https://www.instagram.com/seqdetailing/"],"priceRange":"$99 to $350"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -156,6 +156,21 @@ textarea{min-height:120px;resize:vertical}
 .tier ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;color:#C9D2DE;font-size:15px}
 .tier li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin:0 10px 2px 0}
 .tier .btn{margin-top:auto}
+.tier .sz{display:grid;gap:0;margin:2px 0 4px}
+.tier .sz div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;color:#C9D2DE}
+.tier .sz b{font-family:Archivo;font-size:20px;font-weight:700;color:var(--ink)}
+.tier .note{font-size:14px;color:var(--mute);margin:0}
+.offer{margin-top:40px;border:1px solid var(--red);border-radius:24px;padding:24px 28px;background:linear-gradient(120deg,rgba(62,230,208,.14),rgba(62,230,208,.03));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
+.offer h3{margin:0;font-family:Archivo;font-size:26px;line-height:1.15}
+.offer h3 b{color:var(--red)}
+.offer p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.xtra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.xtra>div{border:1px solid var(--line);border-radius:24px;padding:26px 28px}
+.xtra h3{margin:0 0 10px;font-size:17px}
+.xtra ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:#C9D2DE;font-size:15px}
+.xtra li{display:flex;justify-content:space-between;gap:16px}
+.xtra li span:last-child{color:var(--ink);white-space:nowrap}
+@media(max-width:900px){.xtra{grid-template-columns:minmax(0,1fr)}}
 /* areas */
 .areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .areas span{padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:#C9D2DE}
@@ -269,7 +284,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 <div class="trust" aria-label="At a glance">
-  <span>Full details from <b>$250</b></span>
+  <span>Launch offer: full detail <b>$199</b></span>
   <span><b>2–3 hours</b> inside and out</span>
   <span>Done at your garage · Gold Coast</span>
 </div>
@@ -277,7 +292,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <section class="band" id="services">
   <div class="wrap">
     <h2 class="reveal">Every detail, done by hand.</h2>
-    <p class="lede reveal" style="margin-top:18px">Every booking is a full hand wash and a deep interior clean, priced on the car's condition.</p>
+    <p class="lede reveal" style="margin-top:18px">Book a full detail, or the interior or exterior on its own. Priced by the size of the car.</p>
     <div class="grid reveal" id="svcs"></div>
   </div>
 </section>
@@ -315,10 +330,18 @@ document.addEventListener('DOMContentLoaded',function(){
 <section class="band" id="pricing" style="background:var(--panel);border-block:1px solid var(--line)">
   <div class="wrap">
     <h2 class="reveal">Simple pricing.</h2>
-    <p class="lede reveal" style="margin-top:18px">One full detail, inside and out. The final price depends on the car's size and condition, and you'll know it before we start.</p>
-    <div class="price reveal" style="grid-template-columns:minmax(0,1fr);max-width:560px">
-      <div class="tier hi"><h3>Full detail</h3><div class="amt"><small>from</small>$250</div><ul><li>Two-bucket hand wash and dry</li><li>Wheels, tyres and door jambs</li><li>Interior vacuum, leather and trim cleaned</li><li>Glass inside and out</li><li>2–3 hours, at your garage</li></ul><a class="btn red" href="#book">Book a detail</a></div>
+    <p class="lede reveal" style="margin-top:18px">Priced by the size of the car. If it needs extra work we'll tell you the price before we start.</p>
+    <div class="offer reveal"><div><h3>Launch offer: full detail <b>$199</b></h3><p>For our first 10 customers. Sedans and SUVs $199, large vehicles $249.</p></div><a class="btn red" href="#book">Claim the offer</a></div>
+    <div class="price reveal" style="margin-top:20px">
+      <div class="tier hi"><h3>Full detail</h3><p class="note">Interior and exterior · 2–3 hours</p><div class="sz"><div><span>Sedan / hatch</span><b>$250</b></div><div><span>SUV / 4WD</span><b>$300</b></div><div><span>Large SUV, ute, 7-seater</span><b>$350</b></div></div><ul><li>Two-bucket hand wash and dry</li><li>Wheels, tyres and door jambs</li><li>Interior vacuum, leather and trim cleaned</li><li>Glass inside and out</li></ul><a class="btn red" href="#book">Book a detail</a></div>
+      <div class="tier"><h3>Interior detail</h3><p class="note">Inside only · about 1.5–2 hours</p><div class="sz"><div><span>Sedan / hatch</span><b>$189</b></div><div><span>SUV / 4WD</span><b>$219</b></div><div><span>Large SUV, ute, 7-seater</span><b>$249</b></div></div><ul><li>Full vacuum, boot included</li><li>Leather, dash and trim cleaned</li><li>Interior glass</li></ul><a class="btn" href="#book">Book interior</a></div>
+      <div class="tier"><h3>Exterior hand wash</h3><p class="note">Outside only</p><div class="sz"><div><span>Sedan / hatch</span><b>$99</b></div><div><span>SUV / 4WD</span><b>$119</b></div><div><span>Large SUV, ute, 7-seater</span><b>$139</b></div></div><ul><li>Two-bucket hand wash and dry</li><li>Wheels and tyres</li><li>Exterior glass</li></ul><a class="btn" href="#book">Book exterior</a></div>
     </div>
+    <div class="xtra reveal">
+      <div><h3>Extras, quoted on inspection</h3><ul><li><span>Heavy pet hair or sand</span><span>from $40</span></li><li><span>Very dirty interior</span><span>from $50</span></li><li><span>Outside our usual area</span><span>from $20</span></li></ul></div>
+      <div><h3>Regulars</h3><ul><li><span>Full detail again within 6 weeks</span><span>15% off</span></li><li><span>Maintenance wash for existing customers</span><span>$10 off</span></li></ul></div>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -357,7 +380,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <details><summary>Do you really do everything at my home?</summary><p>Yes. Every job is done in your own garage or driveway, so the car never leaves home and you never have to drop it off.</p></details>
       <details><summary>What do you need from me on the day?</summary><p>A covered space if possible, access to a power point and an outside tap. Everything else — lights, water filtration, tools and products — comes with us.</p></details>
       <details><summary>How long does it take?</summary><p>A full detail, inside and out, takes 2–3 hours depending on the car's condition.</p></details>
-      <details><summary>How much does it cost?</summary><p>Full details start at $250. The final price depends on the car's size and condition, and you'll know it before any work starts.</p></details>
+      <details><summary>How much does it cost?</summary><p>A full detail is $250 for a sedan, $300 for an SUV and $350 for a large vehicle. Interior only starts at $189 and an exterior hand wash at $99. If the car needs extra work, you'll know the price before we start.</p></details>
       <details><summary>What happens if it rains?</summary><p>Under cover, work carries on as normal. If there's no covered space and the weather turns, we'll move the booking at no cost.</p></details>
     </div>
   </div>
