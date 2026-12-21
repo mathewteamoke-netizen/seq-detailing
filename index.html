@@ -247,7 +247,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var b=document.getElementById('book');
   if(b&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){fbq('track','ViewContent',{content_name:'Booking form'});o.disconnect()}},{threshold:.3});o.observe(b)}
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
-    if(h.indexOf('wa.me')>-1)fbq('track','Contact',{method:'whatsapp'});else if(h.indexOf('tel:')===0)fbq('track','Contact',{method:'phone'});else if(h.indexOf('mailto:')===0)fbq('track','Contact',{method:'email'})});
+    if(h.indexOf('wa.me')>-1||h.indexOf('tel:')===0){try{gtag('event','conversion',{send_to:'AW-18648091086/MxyJCKuerNEdEM6TjbxF',value:1.0,currency:'AUD'})}catch(_){}}if(h.indexOf('wa.me')>-1)fbq('track','Contact',{method:'whatsapp'});else if(h.indexOf('tel:')===0)fbq('track','Contact',{method:'phone'});else if(h.indexOf('mailto:')===0)fbq('track','Contact',{method:'email'})});
 });
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2432214144273769&ev=PageView&noscript=1"></noscript>
