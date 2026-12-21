@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-AU">
 <head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18648091086"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18648091086');</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SEQ Detailing</title>
@@ -474,7 +476,7 @@ f.addEventListener('submit',e=>{
  H.textContent='Sending your enquiry…';btn.disabled=true;
  fetch('https://formsubmit.co/ajax/seqdetailing@outlook.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
   body:JSON.stringify({_subject:'New booking enquiry — '+v('car'),_template:'table',_captcha:'false',Name:v('name'),Phone:v('phone'),...(v('email')?{email:v('email'),_replyto:v('email')}:{}),'Offers by email':promo?'YES - opted in':'No',Car:v('car'),Suburb:v('where')||'—','Interested in':picked,Notes:v('msg')||'—'})})
-  .then(r=>r.json().then(d=>({ok:r.ok,d}))).then(({ok,d})=>{if(ok&&String(d.success)==='true'){H.textContent="Enquiry sent. We'll be in touch soon.";try{fbq('track','Lead',{content_name:picked})}catch(_){}f.reset()}else fail()})
+  .then(r=>r.json().then(d=>({ok:r.ok,d}))).then(({ok,d})=>{if(ok&&String(d.success)==='true'){H.textContent="Enquiry sent. We'll be in touch soon.";try{fbq('track','Lead',{content_name:picked})}catch(_){}try{gtag('event','conversion',{send_to:'AW-18648091086/U6buCMqAq9EdEM6TjbxF',value:1.0,currency:'AUD'})}catch(_){}f.reset()}else fail()})
   .catch(fail).finally(()=>{btn.disabled=false});
 });
 document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(sum.textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select the text to copy'}});
