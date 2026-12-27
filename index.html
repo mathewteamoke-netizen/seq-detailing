@@ -177,7 +177,7 @@ input.bad{border-color:var(--red)}
 .xtra li span:last-child{color:var(--ink);white-space:nowrap}
 @media(max-width:900px){.xtra{grid-template-columns:minmax(0,1fr)}}
 /* gift cards */
-.gcard{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line)}
+.gcard{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
 /* areas */
 .areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .areas span{padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:#C9D2DE}
@@ -357,14 +357,15 @@ document.addEventListener('DOMContentLoaded',function(){
 </section>
 
 <section class="band" id="giftcard">
-  <div class="wrap split">
-    <div class="reveal">
-      <h2>Give someone a clean car.</h2>
-      <p class="lede" style="margin-top:18px">Buy a gift card online and it's sent by email. They pick a day, and we detail the car at their home.</p>
-      <div class="contact"><a class="btn red" href="/giftcard/" target="_blank" rel="noopener">Buy a gift card</a></div>
-      <p style="margin-top:18px;color:var(--mute);font-size:15px">Payment is handled securely by Square. To use the card, they show it when they pay on the day.</p>
+  <div class="wrap">
+    <h2 class="reveal">Give someone a clean car.</h2>
+    <p class="lede reveal" style="margin-top:18px">Pick a service and enter the amount for their car. The gift card is sent by email, they pick a day, and we detail the car at their home.</p>
+    <div class="price reveal">
+      <div class="tier"><img class="gcard" src="giftcard/full.jpg" width="960" height="600" alt="SEQ Detailing full detail gift card" loading="lazy"><h3>Full detail</h3><p class="note">Interior and exterior</p><div class="sz"><div><span>Sedan / hatch</span><b>$250</b></div><div><span>SUV / 4WD</span><b>$300</b></div><div><span>Large SUV, ute, 7-seater</span><b>$350</b></div></div><a class="btn red" href="/giftcard/" target="_blank" rel="noopener">Buy a full detail card</a></div>
+      <div class="tier"><img class="gcard" src="giftcard/interior.jpg" width="960" height="600" alt="SEQ Detailing interior detail gift card" loading="lazy"><h3>Interior detail</h3><p class="note">Inside only</p><div class="sz"><div><span>Sedan / hatch</span><b>$189</b></div><div><span>SUV / 4WD</span><b>$219</b></div><div><span>Large SUV, ute, 7-seater</span><b>$249</b></div></div><a class="btn" href="/giftcard/" target="_blank" rel="noopener">Buy an interior card</a></div>
+      <div class="tier"><img class="gcard" src="giftcard/exterior.jpg" width="960" height="600" alt="SEQ Detailing exterior hand wash gift card" loading="lazy"><h3>Exterior hand wash</h3><p class="note">Outside only</p><div class="sz"><div><span>Sedan / hatch</span><b>$99</b></div><div><span>SUV / 4WD</span><b>$119</b></div><div><span>Large SUV, ute, 7-seater</span><b>$139</b></div></div><a class="btn" href="/giftcard/" target="_blank" rel="noopener">Buy an exterior card</a></div>
     </div>
-    <img class="gcard reveal" src="giftcard/card.jpg" width="1280" height="800" alt="SEQ Detailing gift card" loading="lazy">
+    <p class="reveal" style="margin-top:20px;color:var(--mute);font-size:15px">Payment is handled securely by Square. Each card holds the dollar amount you choose. To use it, they show it when they pay on the day.</p>
   </div>
 </section>
 
