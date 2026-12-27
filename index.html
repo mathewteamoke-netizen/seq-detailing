@@ -178,6 +178,16 @@ input.bad{border-color:var(--red)}
 @media(max-width:900px){.xtra{grid-template-columns:minmax(0,1fr)}}
 /* gift cards */
 .gcard{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
+.gcwrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,4vw,56px);align-items:center;margin-top:44px}
+.gctab{width:100%;border-collapse:collapse;font-size:15px}
+.gctab th,.gctab td{text-align:right;padding:14px 0 14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.gctab th:first-child{text-align:left;padding-left:0}
+.gctab thead th{font-weight:500;font-size:14px;line-height:1.35;color:var(--mute);vertical-align:bottom}
+.gctab tbody th{font-weight:600;font-size:16px}
+.gctab small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+.gctab td{font-family:Archivo;font-size:20px;font-weight:700}
+@media(max-width:900px){.gcwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.gctab td{font-size:18px}.gctab thead th{font-size:13px}.gctab th,.gctab td{padding-left:8px}}
 /* areas */
 .areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .areas span{padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:#C9D2DE}
@@ -359,13 +369,22 @@ document.addEventListener('DOMContentLoaded',function(){
 <section class="band" id="giftcard">
   <div class="wrap">
     <h2 class="reveal">Give someone a clean car.</h2>
-    <p class="lede reveal" style="margin-top:18px">Pick a service, then choose the amount for their car at checkout. We send the gift card by text or email, they pick a day, and we detail the car at their home.</p>
-    <div class="price reveal">
-      <div class="tier"><img class="gcard" src="giftcard/full.jpg" width="960" height="600" alt="SEQ Detailing full detail gift card" loading="lazy"><h3>Full detail</h3><p class="note">Interior and exterior</p><div class="sz"><div><span>Sedan / hatch</span><b>$250</b></div><div><span>SUV / 4WD</span><b>$300</b></div><div><span>Large SUV, ute, 7-seater</span><b>$350</b></div></div><a class="btn red" href="/giftcard/" target="_blank" rel="noopener">Buy a full detail card</a></div>
-      <div class="tier"><img class="gcard" src="giftcard/interior.jpg" width="960" height="600" alt="SEQ Detailing interior detail gift card" loading="lazy"><h3>Interior detail</h3><p class="note">Inside only</p><div class="sz"><div><span>Sedan / hatch</span><b>$189</b></div><div><span>SUV / 4WD</span><b>$219</b></div><div><span>Large SUV, ute, 7-seater</span><b>$249</b></div></div><a class="btn" href="/giftcard/" target="_blank" rel="noopener">Buy an interior card</a></div>
-      <div class="tier"><img class="gcard" src="giftcard/exterior.jpg" width="960" height="600" alt="SEQ Detailing exterior hand wash gift card" loading="lazy"><h3>Exterior hand wash</h3><p class="note">Outside only</p><div class="sz"><div><span>Sedan / hatch</span><b>$99</b></div><div><span>SUV / 4WD</span><b>$119</b></div><div><span>Large SUV, ute, 7-seater</span><b>$139</b></div></div><a class="btn" href="/giftcard/" target="_blank" rel="noopener">Buy an exterior card</a></div>
+    <p class="lede reveal" style="margin-top:18px">Find the price for their car below, then enter that amount at checkout. We send the gift card by text or email, they pick a day, and we detail the car at their home.</p>
+    <div class="gcwrap reveal">
+      <img class="gcard" src="giftcard/card.jpg" width="960" height="600" alt="SEQ Detailing gift card" loading="lazy">
+      <div>
+        <table class="gctab">
+          <thead><tr><th scope="col">Service</th><th scope="col">Sedan / hatch</th><th scope="col">SUV / 4WD</th><th scope="col">Large SUV, ute, 7-seater</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Full detail<small>Inside and out</small></th><td>$250</td><td>$300</td><td>$350</td></tr>
+          <tr><th scope="row">Interior detail<small>Inside only</small></th><td>$189</td><td>$219</td><td>$249</td></tr>
+          <tr><th scope="row">Exterior hand wash<small>Outside only</small></th><td>$99</td><td>$119</td><td>$139</td></tr>
+          </tbody>
+        </table>
+        <a class="btn red" style="margin-top:26px" href="/giftcard/" target="_blank" rel="noopener">Buy a gift card</a>
+      </div>
     </div>
-    <p class="reveal" style="margin-top:20px;color:var(--mute);font-size:15px">Payment is handled securely by Square. Each card holds the dollar amount you choose, and it doesn't expire. To use it, they show it when they pay on the day.</p>
+    <p class="reveal" style="margin-top:28px;color:var(--mute);font-size:15px">Payment is handled securely by Square. The card holds the dollar amount you choose, and it doesn't expire. To use it, they show it when they pay on the day.</p>
   </div>
 </section>
 
