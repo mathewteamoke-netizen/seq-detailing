@@ -176,6 +176,8 @@ input.bad{border-color:var(--red)}
 .xtra li{display:flex;justify-content:space-between;gap:16px}
 .xtra li span:last-child{color:var(--ink);white-space:nowrap}
 @media(max-width:900px){.xtra{grid-template-columns:minmax(0,1fr)}}
+/* gift cards */
+.gcard{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line)}
 /* areas */
 .areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .areas span{padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:#C9D2DE}
@@ -266,6 +268,7 @@ document.addEventListener('DOMContentLoaded',function(){
     <a href="#services">Services</a>
     <a href="#work">Work</a>
     <a href="#pricing">Pricing</a>
+    <a href="#giftcard">Gift cards</a>
     <a href="#faq">FAQ</a>
     <a class="btn red" href="https://book.squareup.com/appointments/2bg0h8z3qvllns/location/L7ZVB10K9V5EJ" target="_blank" rel="noopener">Book online</a>
   </div>
@@ -350,6 +353,18 @@ document.addEventListener('DOMContentLoaded',function(){
       <div><h3>Regulars</h3><ul><li><span>Full detail again within 6 weeks</span><span>15% off</span></li><li><span>Maintenance wash for existing customers</span><span>$10 off</span></li></ul></div>
     </div>
   </div>
+  </div>
+</section>
+
+<section class="band" id="giftcard">
+  <div class="wrap split">
+    <div class="reveal">
+      <h2>Give someone a clean car.</h2>
+      <p class="lede" style="margin-top:18px">Buy a gift card online and it's sent by email. They pick a day, and we detail the car at their home.</p>
+      <div class="contact"><a class="btn red" href="/giftcard/" target="_blank" rel="noopener">Buy a gift card</a></div>
+      <p style="margin-top:18px;color:var(--mute);font-size:15px">Payment is handled securely by Square. To use the card, they show it when they pay on the day.</p>
+    </div>
+    <img class="gcard reveal" src="giftcard/card.jpg" width="1280" height="800" alt="SEQ Detailing gift card" loading="lazy">
   </div>
 </section>
 
