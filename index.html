@@ -8,7 +8,7 @@
 <title>Mobile Car Detailing Gold Coast &amp; Brisbane | SEQ Detailing</title>
 <meta name="description" content="Mobile car detailing on the Gold Coast and in Brisbane. SEQ Detailing comes to your home and details your car by hand, inside and out, in 2 to 3 hours. Full details from $250. Launch offer $199.">
 <meta property="og:title" content="SEQ Detailing | Mobile Car Detailing Gold Coast and Brisbane">
-<meta property="og:description" content="Premium hand washing and interior detailing for luxury and performance cars, done at your garage.">
+<meta property="og:description" content="We come to your home on the Gold Coast or in Brisbane and detail your car by hand, inside and out.">
 <meta property="og:image" content="https://www.seqdetailing.com.au/og.jpg">
 <meta property="og:url" content="https://www.seqdetailing.com.au/">
 <link rel="canonical" href="https://www.seqdetailing.com.au/">
@@ -61,6 +61,7 @@ p{margin:0}
 .hero:after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(10,22,40,.94));pointer-events:none}
 .hero .copy{position:relative;z-index:2;width:100%;padding:104px max(5vw,20px) clamp(48px,7vw,96px)}
 .hero h1{font-size:clamp(44px,min(8.4vw,11.5svh),112px);font-weight:800;letter-spacing:-.025em;max-width:11ch}
+.kick{display:block;font:600 clamp(16px,1.6vw,20px)/1.4 Inter,sans-serif;font-stretch:100%;letter-spacing:0;color:var(--red);max-width:none;margin-bottom:14px}
 .hero p{margin-top:20px;font-size:clamp(17px,1.6vw,20px);color:#cfcdc7;max-width:46ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .spec{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;color:var(--mute);font-size:14px}
@@ -223,7 +224,7 @@ input.bad{border-color:var(--red)}
 }
 @media(max-width:900px){.price,.revs{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:4/3}}
 .hero.poster{background:#0A1628 url(hero-poster.jpg) 60% 50%/cover no-repeat}
-@media(max-width:760px){.hero{background:#0A1628 url(hero-poster.jpg) 60% 50%/cover no-repeat}.hero #gl{display:none}}
+@media(max-width:760px){.hero,.hero.poster{background:linear-gradient(rgba(10,22,40,.62),rgba(10,22,40,.62)),#0A1628 url(hero-poster.jpg) 60% 50%/cover no-repeat}.kick{font-size:14px}.hero #gl{display:none}}
 .gift{position:fixed;z-index:40;left:50%;bottom:24px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));background:#F4F1EA;color:#0A1628;border-radius:22px;padding:22px 56px 22px 24px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);display:flex;gap:16px;align-items:flex-start}
 .gift p{font-size:15px;line-height:1.55}
 .gift b{font-family:Archivo;font-stretch:112%;font-size:18px;display:block;margin-bottom:4px}
@@ -287,8 +288,8 @@ document.addEventListener('DOMContentLoaded',function(){
 <header class="hero" id="top">
   <canvas id="gl" aria-hidden="true"></canvas>
   <div class="copy wrap">
-    <h1>Showroom clean, at home.</h1>
-    <p>Premium hand washing and interior detailing for luxury, performance and supercars — done in your own garage across the Gold Coast.</p>
+    <h1><span class="kick">Mobile car detailing, Gold Coast and Brisbane</span> Showroom clean, at home.</h1>
+    <p>Hand washing and interior detailing for family cars, SUVs, utes and luxury cars, done in your own garage or driveway across the Gold Coast and Brisbane.</p>
     <div class="cta">
       <a class="btn red" href="https://book.squareup.com/appointments/2bg0h8z3qvllns/location/L7ZVB10K9V5EJ" target="_blank" rel="noopener">Book online</a>
       <a class="btn" href="https://wa.me/61432433625?text=Hi%20SEQ%20Detailing%2C%20I%27d%20like%20a%20quote.%20My%20car%20is%20a%20" rel="noopener">Message us on WhatsApp</a>
@@ -306,14 +307,15 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="trust" aria-label="At a glance">
   <span>Launch offer: full detail <b>$199</b></span>
   <span><b>2–3 hours</b> inside and out</span>
-  <span>Done at your garage · Gold Coast</span>
+  <span>Done at your home · Gold Coast and Brisbane</span>
 </div>
 
 <section class="band" id="services">
   <div class="wrap">
     <h2 class="reveal">Every detail, done by hand.</h2>
     <p class="lede reveal" style="margin-top:18px">Book a full detail, or the interior or exterior on its own. Priced by the size of the car.</p>
-    <div class="grid reveal" id="svcs"></div>
+    <div class="grid reveal" id="svcs"><article class="svc"><svg viewBox="0 0 40 40"><path d="M20 5S9 18 9 25a11 11 0 0 0 22 0C31 18 20 5 20 5z"/><path d="M15 26a5 5 0 0 0 4 5"/></svg><h3>Exterior hand wash</h3><p>Snow foam pre-wash, two-bucket hand wash and a soft-towel dry. Door jambs, fuel flap and glass included.</p><div class="meta"><span>Full detail</span><em>Included</em></div></article><article class="svc"><svg viewBox="0 0 40 40"><path d="M13 34h16M15 34l-2-24a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4l-2 24"/><path d="M14 22h12"/></svg><h3>Interior detail</h3><p>Full vacuum, leather and trim cleaned, plastics wiped, mats and carpets refreshed, glass streak-free.</p><div class="meta"><span>Full detail</span><em>Included</em></div></article><article class="svc"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="5"/><path d="M20 3v6M20 31v6M3 20h6M31 20h6"/></svg><h3>Wheels &amp; tyres</h3><p>Wheel faces and barrels cleaned, brake dust lifted and tyres dressed.</p><div class="meta"><span>Full detail</span><em>Included</em></div></article></div>
+    <p class="lede reveal" style="margin-top:28px">See everything in a <a href="/full-car-detail/">full car detail</a>, or just the <a href="/interior-car-detailing/">interior car detailing</a>.</p>
   </div>
 </section>
 
@@ -322,27 +324,27 @@ document.addEventListener('DOMContentLoaded',function(){
     <h2 class="reveal">Recent work.</h2>
     <p class="lede reveal" style="margin-top:18px">Every photo here is a real job, finished by hand.</p>
     <div class="stack" id="stack">
-      <figure class="card"><img src="work/front.jpg" alt="Gloss black Porsche Cayenne bonnet reflecting the sky after a detail" style="object-position:50% 70%"><figcaption><div><b>Gloss black Cayenne</b><span>Bonnet clear enough to read the clouds in.</span></div><em>Exterior</em></figcaption></figure>
-      <figure class="card"><img src="work/santafe-front.jpg" alt="Gloss black Hyundai Santa Fe after a full detail" style="object-position:60% 60%" loading="lazy"><figcaption><div><b>Black Santa Fe</b><span>Black paint, black wheels, nowhere to hide.</span></div><em>Exterior</em></figcaption></figure>
-      <figure class="card"><img src="work/santafe-rear.jpg" alt="Palm trees reflected in the side of a black SUV" style="object-position:50% 45%" loading="lazy"><figcaption><div><b>Mirror finish</b><span>Palm trees reflected down the whole side.</span></div><em>Exterior</em></figcaption></figure>
-      <figure class="card"><img src="work/evoque-side.jpg" alt="White Range Rover Evoque side profile after a wash" style="object-position:50% 60%" loading="lazy"><figcaption><div><b>White Evoque</b><span>Paint, glass and wheels washed and dried by hand.</span></div><em>Exterior</em></figcaption></figure>
-      <figure class="card"><img src="work/rear-seat.jpg" alt="Rear seats in clean tan leather" style="object-position:50% 55%"><figcaption><div><b>Tan leather, deep cleaned</b><span>Seats, door cards and carpets cleaned by hand.</span></div><em>Interior</em></figcaption></figure>
-      <figure class="card"><img src="work/santafe-cabin.jpg" alt="Cream leather front seats and dashboard, spotless" style="object-position:40% 60%" loading="lazy"><figcaption><div><b>Cream leather</b><span>The hardest colour to keep clean, back to spotless.</span></div><em>Interior</em></figcaption></figure>
+      <figure class="card"><img src="work/front.jpg" width="1200" height="780" alt="Gloss black Porsche Cayenne bonnet reflecting the sky after a detail" style="object-position:50% 70%" loading="lazy"><figcaption><div><b>Gloss black Cayenne</b><span>Bonnet clear enough to read the clouds in.</span></div><em>Exterior</em></figcaption></figure>
+      <figure class="card"><img src="work/santafe-front.jpg" width="1200" height="834" alt="Gloss black Hyundai Santa Fe after a full detail" style="object-position:60% 60%" loading="lazy"><figcaption><div><b>Black Santa Fe</b><span>Black paint, black wheels, nowhere to hide.</span></div><em>Exterior</em></figcaption></figure>
+      <figure class="card"><img src="work/santafe-rear.jpg" width="1200" height="966" alt="Palm trees reflected in the side of a black SUV" style="object-position:50% 45%" loading="lazy"><figcaption><div><b>Mirror finish</b><span>Palm trees reflected down the whole side.</span></div><em>Exterior</em></figcaption></figure>
+      <figure class="card"><img src="work/evoque-side.jpg" width="1200" height="707" alt="White Range Rover Evoque side profile after a wash" style="object-position:50% 60%" loading="lazy"><figcaption><div><b>White Evoque</b><span>Paint, glass and wheels washed and dried by hand.</span></div><em>Exterior</em></figcaption></figure>
+      <figure class="card"><img src="work/rear-seat.jpg" width="1200" height="900" alt="Rear seats in clean tan leather" style="object-position:50% 55%" loading="lazy"><figcaption><div><b>Tan leather, deep cleaned</b><span>Seats, door cards and carpets cleaned by hand.</span></div><em>Interior</em></figcaption></figure>
+      <figure class="card"><img src="work/santafe-cabin.jpg" width="1200" height="1044" alt="Cream leather front seats and dashboard, spotless" style="object-position:40% 60%" loading="lazy"><figcaption><div><b>Cream leather</b><span>The hardest colour to keep clean, back to spotless.</span></div><em>Interior</em></figcaption></figure>
     </div>
     <h3 class="reveal" style="margin-top:56px;font-size:24px">Before and after</h3>
     <div class="pair reveal">
-      <figure><img src="work/rio-before.jpg" alt="Before: sand and debris in a hatchback's front footwell" loading="lazy"><figcaption>Before</figcaption></figure>
-      <figure><img src="work/rio-after.jpg" alt="After: the same cabin vacuumed and wiped down" loading="lazy"><figcaption>After</figcaption></figure>
+      <figure><img src="work/rio-before.jpg" width="1200" height="931" alt="Before: sand and debris in a hatchback's front footwell" loading="lazy"><figcaption>Before</figcaption></figure>
+      <figure><img src="work/rio-after.jpg" width="1147" height="1024" alt="After: the same cabin vacuumed and wiped down" loading="lazy"><figcaption>After</figcaption></figure>
     </div>
     <div class="duo reveal">
-      <img src="work/cabin.jpg" alt="Tan and black front cabin" loading="lazy" style="object-position:50% 50%">
-      <img src="work/q7-rear-seat.jpg" alt="Black leather rear seats and clean carpets" loading="lazy" style="object-position:50% 50%">
-      <img src="work/evoque-cabin.jpg" alt="Black leather front seats and steering wheel" loading="lazy" style="object-position:50% 50%">
-      <img src="work/acadia-dash.jpg" alt="Clean dashboard, console and floor mats" loading="lazy" style="object-position:50% 50%">
-      <img src="work/door.jpg" alt="Rear door open showing clean tan leather trim" loading="lazy" style="object-position:50% 50%">
-      <img src="work/evoque-rear-seat.jpg" alt="Black leather rear bench" loading="lazy" style="object-position:50% 50%">
-      <img src="work/rio-dash.jpg" alt="Dust-free dashboard, screen and gear lever" loading="lazy" style="object-position:50% 50%">
-      <img src="work/evoque-boot.jpg" alt="Clean, vacuumed boot" loading="lazy" style="object-position:50% 70%">
+      <img src="work/cabin.jpg" width="880" height="1000" alt="Tan and black front cabin" loading="lazy" style="object-position:50% 50%">
+      <img src="work/q7-rear-seat.jpg" width="1200" height="1081" alt="Black leather rear seats and clean carpets" loading="lazy" style="object-position:50% 50%">
+      <img src="work/evoque-cabin.jpg" width="1200" height="1137" alt="Black leather front seats and steering wheel" loading="lazy" style="object-position:50% 50%">
+      <img src="work/acadia-dash.jpg" width="1200" height="774" alt="Clean dashboard, console and floor mats" loading="lazy" style="object-position:50% 50%">
+      <img src="work/door.jpg" width="1200" height="1050" alt="Rear door open showing clean tan leather trim" loading="lazy" style="object-position:50% 50%">
+      <img src="work/evoque-rear-seat.jpg" width="1200" height="1044" alt="Black leather rear bench" loading="lazy" style="object-position:50% 50%">
+      <img src="work/rio-dash.jpg" width="1200" height="1081" alt="Dust-free dashboard, screen and gear lever" loading="lazy" style="object-position:50% 50%">
+      <img src="work/evoque-boot.jpg" width="1200" height="1131" alt="Clean, vacuumed boot" loading="lazy" style="object-position:50% 70%">
     </div>
   </div>
 </section>
@@ -391,7 +393,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <section class="band" id="process" style="background:var(--panel);border-block:1px solid var(--line)">
   <div class="wrap">
     <h2 class="reveal">From arrival to hand-over.</h2>
-    <div class="proc reveal" id="proc"></div>
+    <div class="proc reveal" id="proc"><div class="step"><h3>Arrive &amp; check</h3><p>A walk-around to agree what needs attention.</p></div><div class="step"><h3>Pre-wash</h3><p>Snow foam and rinse to lift grit before any contact.</p></div><div class="step"><h3>Hand wash &amp; dry</h3><p>Two-bucket wash, wheels, jambs and a soft-towel dry.</p></div><div class="step"><h3>Interior</h3><p>Vacuum, leather, trim and glass, top to bottom.</p></div><div class="step"><h3>Walk-around</h3><p>We check it together before we pack up.</p></div></div>
   </div>
 </section>
 
@@ -422,12 +424,12 @@ document.addEventListener('DOMContentLoaded',function(){
     <p class="lede reveal" style="margin-top:18px">We travel to you. Every detail is done by hand at your home, in your own garage or driveway, so there's no drop-off and no waiting around.</p>
     <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px);margin-top:36px">
       <div>
-        <h3>Car detailing on the Gold Coast</h3>
+        <h3><a href="/gold-coast/">Car detailing on the Gold Coast</a></h3>
         <p class="lede" style="margin-top:12px">Mobile car detailing from Coomera in the north to Burleigh Heads in the south, including the canal and waterfront suburbs.</p>
         <div class="areas" style="margin-top:18px"><span>Southport</span><span>Surfers Paradise</span><span>Broadbeach</span><span>Burleigh Heads</span><span>Robina</span><span>Mudgeeraba</span><span>Nerang</span><span>Helensvale</span><span>Hope Island</span><span>Coomera</span><span>Runaway Bay</span><span>Paradise Point</span></div>
       </div>
       <div>
-        <h3>Car detailing in Brisbane</h3>
+        <h3><a href="/brisbane/">Car detailing in Brisbane</a></h3>
         <p class="lede" style="margin-top:12px">Mobile car detailing in Bulimba and the surrounding Brisbane suburbs, at your home, by appointment.</p>
         <div class="areas" style="margin-top:18px"><span>Bulimba</span><span>Hawthorne</span><span>Balmoral</span><span>Morningside</span><span>Coorparoo</span><span>Camp Hill</span><span>Carindale</span><span>New Farm</span><span>Teneriffe</span><span>Newstead</span><span>Hamilton</span><span>Ascot</span></div>
       </div>
@@ -478,7 +480,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <footer>
   <div class="wrap">
-    <span>© 2026 SEQ Detailing · Gold Coast, Queensland</span>
+    <span>© 2026 SEQ Detailing · Gold Coast, Queensland<br><a href="/gold-coast/">Gold Coast</a> · <a href="/brisbane/">Brisbane</a> · <a href="/full-car-detail/">Full car detail</a> · <a href="/interior-car-detailing/">Interior detailing</a></span>
     <span><a href="tel:+61432433625">0432 433 625</a> · <a href="mailto:seqdetailing@outlook.com">seqdetailing@outlook.com</a> · ABN 34 508 448 604 · <a href="https://g.page/r/CaohTNLC97r6EBM/review" target="_blank" rel="noopener">Leave us a Google review</a></span>
   </div>
 </footer>
@@ -489,28 +491,6 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <script>
 {
-const ico={
- cut:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="5"/><path d="M20 3v6M20 31v6M3 20h6M31 20h6"/></svg>',
- shield:'<svg viewBox="0 0 40 40"><path d="M20 4l13 5v10c0 9-6 15-13 17C13 34 7 28 7 19V9z"/><path d="M14 20l4 4 8-8"/></svg>',
- film:'<svg viewBox="0 0 40 40"><path d="M6 28C14 12 26 8 34 10"/><path d="M6 33C14 18 26 14 34 16"/><path d="M6 22C14 7 24 4 34 5"/></svg>',
- drop:'<svg viewBox="0 0 40 40"><path d="M20 5S9 18 9 25a11 11 0 0 0 22 0C31 18 20 5 20 5z"/><path d="M15 26a5 5 0 0 0 4 5"/></svg>',
- seat:'<svg viewBox="0 0 40 40"><path d="M13 34h16M15 34l-2-24a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4l-2 24"/><path d="M14 22h12"/></svg>',
- cal:'<svg viewBox="0 0 40 40"><rect x="6" y="9" width="28" height="25" rx="4"/><path d="M6 16h28M13 5v7M27 5v7"/></svg>'
-};
-const svcs=[
- ['drop','Exterior hand wash','Snow foam pre-wash, two-bucket hand wash and a soft-towel dry. Door jambs, fuel flap and glass included.','Included'],
- ['seat','Interior detail','Full vacuum, leather and trim cleaned, plastics wiped, mats and carpets refreshed, glass streak-free.','Included'],
- ['cut','Wheels & tyres','Wheel faces and barrels cleaned, brake dust lifted and tyres dressed.','Included']
-];
-document.getElementById('svcs').innerHTML=svcs.map(s=>`<article class="svc"${s[3]==='Coming soon'?' style="opacity:.6"':''}>${ico[s[0]]}<h3>${s[1]}</h3><p>${s[2]}</p><div class="meta"><span>${s[3]==='Coming soon'?'On the way':'Full detail'}</span><em>${s[3]}</em></div></article>`).join('');
-const steps=[
- ['Arrive & check','A walk-around to agree what needs attention.'],
- ['Pre-wash','Snow foam and rinse to lift grit before any contact.'],
- ['Hand wash & dry','Two-bucket wash, wheels, jambs and a soft-towel dry.'],
- ['Interior','Vacuum, leather, trim and glass, top to bottom.'],
- ['Walk-around','We check it together before we pack up.']
-];
-document.getElementById('proc').innerHTML=steps.map(s=>`<div class="step"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 const f=document.getElementById('f'),done=document.getElementById('done'),sum=document.getElementById('sum');
 f.addEventListener('input',e=>{e.target.classList.remove('bad')});
 f.addEventListener('submit',e=>{
